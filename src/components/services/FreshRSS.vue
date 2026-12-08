@@ -41,7 +41,7 @@ export default {
       if (!this.auth) {
         await this.load(
           this.fetch(
-            `/api/greader.php/accounts/ClientLogin?Email=${this.item.username}&Passwd=${this.item.password}`,
+            `/api/greader.php/accounts/ClientLogin?Email=${encodeURIComponent(this.item.username)}&Passwd=${encodeURIComponent(this.item.password)}`,
             { method: "GET" },
             false,
           ).then((body) => {
